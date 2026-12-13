@@ -5,6 +5,9 @@ place: ARTPARK, IISc Bangalore
 when: 2021
 date: 2021-05-01
 summary: Two internship projects with ground robots, teleoperating one with ROS and teaching another to steer around obstacles using depth.
+redirect_from:
+  - "/portfolio/96VisNav/"
+  - "/portfolio/97TeleOp/"
 ---
 
 Two small projects from my research internship at ARTPARK.

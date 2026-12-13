@@ -10,6 +10,8 @@ summary: 'Mechanical and control system design of a "human assisting droid": a r
 links:
   - label: Thesis report (PDF)
     url: /files/BTP_Report.pdf
+redirect_from:
+  - "/portfolio/98BachelorThesis/"
 ---
 
 For my bachelor thesis I designed and built a warehouse robot made of a stationary robotic arm and a four-wheeled differential-drive bot.

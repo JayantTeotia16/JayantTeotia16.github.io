@@ -7,6 +7,8 @@ date: 2022-03-01
 image: /images/UW.png
 image_alt: Detections on an underwater radar image
 summary: Object detection on noisy radar images, with synthetic data to make up for scarce samples and a pruned, distilled model for speed.
+redirect_from:
+  - "/portfolio/95Underwater OD/"
 ---
 
 Unlike most detection projects, this one worked on radar (synthetic aperture radar) images instead of RGB photos.

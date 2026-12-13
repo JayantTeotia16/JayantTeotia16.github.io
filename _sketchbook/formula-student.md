@@ -10,6 +10,8 @@ summary: Three years leading vehicle dynamics for IIT Roorkee's Formula Student 
 links:
   - label: Design report (PDF)
     url: /files/Design_report.pdf
+redirect_from:
+  - "/portfolio/99IITRMS/"
 ---
 
 I led the Vehicle Dynamics division of IIT Roorkee's Formula SAE team while we developed the **RMS E-19**, a formula-style electric race car.

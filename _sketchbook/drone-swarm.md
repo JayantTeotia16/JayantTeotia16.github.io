@@ -7,6 +7,8 @@ date: 2022-05-01
 image: /images/Africa1.png
 image_alt: Drones over the simulated Africa environment in AirSim
 summary: Simulating a swarm of UAVs that splits up an area, finds a target drone and keeps following it, built for disaster response.
+redirect_from:
+  - "/portfolio/94AirSim/"
 ---
 
 Forest fires, floods and other disasters are becoming more frequent, and people often can't reach the affected area quickly. A swarm of UAVs could survey it, search for missing people or deliver relief on its own. That was the idea behind **Search and Monitor**.
