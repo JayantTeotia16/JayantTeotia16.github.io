@@ -1,0 +1,87 @@
+# Newest first. Fields:
+#   id        short name, used by "Ask about this paper" (see _data/faq.yml)
+#   tag       short venue shown as a label
+#   venue     full venue line
+#   selected  true = also shown on the home page
+#   pdf, paper (+ paper_label), arxiv, scholar, code: links; leave out any you don't have
+#   summary   one sentence in plain words
+
+- id: edustory
+  title: "EduStory: A Unified Framework for Pedagogically-Consistent Multi-Shot STEM Instructional Video Generation"
+  authors: X. Wu, J. Teotia, S. Zhao, E. Cambria
+  tag: ICML 2026 Workshop
+  venue: "ICML 2026 Workshop: From Frames to Stories (F2S)"
+  year: 2026
+  pdf: https://arxiv.org/pdf/2605.09378
+  arxiv: https://arxiv.org/abs/2605.09378
+  scholar: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=J8xcaa8AAAAJ&citation_for_view=J8xcaa8AAAAJ:qjMakFHDy7sC
+  summary: Generating multi-shot STEM teaching videos that keep the knowledge consistent from shot to shot, with EduVideoBench to measure it.
+
+- id: narrative
+  title: Evaluating Multimodal Large Language Model Narrative Interpretation through the Lens of Appraisal Theory
+  authors: J. Teotia, X. Wang, X. Zhang, R. Mao, E. Cambria
+  tag: LREC 2026
+  venue: Proceedings of LREC 2026, pp. 11417–11426
+  year: 2026
+  selected: true
+  pdf: https://aclanthology.org/2026.lrec-1.893.pdf
+  paper: https://aclanthology.org/2026.lrec-1.893/
+  paper_label: ACL Anthology
+  scholar: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=J8xcaa8AAAAJ&citation_for_view=J8xcaa8AAAAJ:zYLM7Y9cAGgC
+  summary: Can multimodal LLMs read the emotional story in a scene? Adding narrative context often made them less accurate, not more.
+
+- id: appraisal
+  title: Appraisal Theory-Informed Emotion Prediction
+  authors: X. Wang, J. Teotia, R. Mao, W. K. R. Singh, S. B. Tiun, E. Cambria
+  tag: LREC 2026
+  venue: Proceedings of LREC 2026, pp. 11345–11358
+  year: 2026
+  selected: true
+  pdf: https://aclanthology.org/2026.lrec-1.887.pdf
+  paper: https://aclanthology.org/2026.lrec-1.887/
+  paper_label: ACL Anthology
+  scholar: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=J8xcaa8AAAAJ&citation_for_view=J8xcaa8AAAAJ:2osOgNQ5qMEC
+  summary: Predicting how emotions shift in conversation by modelling expectations and their violations, as appraisal theory describes.
+
+- id: spatial
+  title: Towards Spatial Reasoning and Understanding via Modeling Modality Conflict, Bias and Alignment
+  authors: Y. Jia, X. Wu, J. Teotia, J. Dong, S. Zhao, P. Koniusz, E. Cambria
+  year: 2026
+  scholar: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=J8xcaa8AAAAJ&citation_for_view=J8xcaa8AAAAJ:UeHWp8X0CEIC
+
+- id: ogpnet
+  title: "OGP-Net: Optical Guidance Meets Pixel-Level Contrastive Distillation for Robust Multi-Modal and Missing Modality Segmentation"
+  authors: A. Sikdar, J. Teotia, S. Sundaram
+  tag: AAAI 2025
+  venue: Proceedings of the AAAI Conference on Artificial Intelligence 39(7), pp. 6922–6930
+  year: 2025
+  selected: true
+  pdf: https://ojs.aaai.org/index.php/AAAI/article/download/32743/34898
+  paper: https://ojs.aaai.org/index.php/AAAI/article/view/32743
+  paper_label: AAAI
+  arxiv: https://arxiv.org/abs/2312.02240
+  arxiv_label: arXiv (earlier version, CSK-Net)
+  scholar: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=J8xcaa8AAAAJ&citation_for_view=J8xcaa8AAAAJ:9yKSN-GCB0IC
+  summary: RGB–infrared segmentation that keeps working when the RGB camera drops out, by distilling optical texture into the infrared branch.
+
+- id: engagement
+  title: Evaluating Vision Language Models in Detecting Learning Engagement
+  authors: J. Teotia, X. Zhang, R. Mao, E. Cambria
+  tag: ICDMW 2024
+  venue: IEEE ICDM Workshops (ICDMW) 2024, pp. 496–502
+  year: 2024
+  selected: true
+  pdf: https://sentic.net/detecting-learning-engagement.pdf
+  scholar: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=J8xcaa8AAAAJ&citation_for_view=J8xcaa8AAAAJ:d1gkVwhDpl0C
+  summary: VLMs that recognise basic emotions well still struggle to tell engaged students from distracted ones.
+
+- id: skdnet
+  title: "SKD-Net: Spectral-based Knowledge Distillation in Low-Light Thermal Imagery for Robotic Perception"
+  authors: A. Sikdar, J. Teotia, S. Sundaram
+  tag: ICRA 2024
+  venue: IEEE International Conference on Robotics and Automation (ICRA) 2024, pp. 9041–9047
+  year: 2024
+  paper: https://doi.org/10.1109/ICRA57147.2024.10611323
+  paper_label: IEEE Xplore
+  scholar: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=J8xcaa8AAAAJ&citation_for_view=J8xcaa8AAAAJ:u-x6o8ySG0sC
+  summary: Segmenting low-light thermal images for robots, using knowledge distilled from optical images during training.

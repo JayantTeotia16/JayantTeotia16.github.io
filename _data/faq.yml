@@ -1,0 +1,108 @@
+# Prepared answers for the "Ask" panel. No AI model runs on the site:
+# a typed question is matched to the closest entry below by its words.
+#   q         the question, shown as a clickable suggestion
+#   a         the answer (HTML allowed, keep it short)
+#   papers    ids from _data/publications.yml; adds "Ask about this paper" to those papers
+#   keywords  extra words people might type, to help matching
+
+- id: research
+  q: What is your research about?
+  a: >-
+    I study how multimodal large language models understand emotion. My work is grounded in
+    cognitive appraisal theory: rather than only labelling an emotion, I ask whether a model can
+    reason about why it arises and how it changes. That runs from predicting future emotions in
+    dialogue to evaluating how MLLMs interpret affective art and visual narratives.
+  keywords: research work topic interests focus study phd affective computing emotion mllm llm multimodal
+
+- id: appraisal-theory
+  q: What is appraisal theory?
+  a: >-
+    Appraisal theory is a family of theories in psychology holding that emotions come from how we
+    evaluate a situation: did it meet our expectations, who caused it, can we cope with it? Two
+    people can feel differently about the same event because they appraise it differently. I use it
+    to give models a cognitive account of emotion, not just a set of labels.
+  keywords: appraisal theory cognitive psychology science why emotions arise evaluate expectation
+
+- id: emotion-shift
+  q: Can LLMs predict how someone's emotion will change in a conversation?
+  papers: [appraisal]
+  a: >-
+    Partly. In <a href="https://aclanthology.org/2026.lrec-1.887/">Appraisal Theory-Informed Emotion
+    Prediction</a> (LREC 2026) we split the problem into three steps: inferring what a speaker
+    expects, detecting when that expectation is violated, and predicting the emotion shift. Across
+    eight LLMs and four conversation datasets, explicit expectation cues improved accuracy by up to
+    2.4%, while violation-only cues often hurt. The models caught the direction of a shift better
+    than chance, but were strongly biased toward predicting no change.
+  keywords: predict prediction future emotion change shift conversation dialogue expectation violation llms erc
+
+- id: narrative
+  q: Do multimodal LLMs understand the story behind an image?
+  papers: [narrative]
+  a: >-
+    Not as well as you might hope. In our
+    <a href="https://aclanthology.org/2026.lrec-1.893/">LREC 2026 paper</a> we asked MLLMs to
+    interpret the emotional story in a scene (EMOTIC and HECO datasets) and tested whether writing a
+    narrative first helps them recognise emotion. Surprisingly, adding narrative or context often
+    lowered accuracy. Current MLLMs still struggle to combine visual and textual cues in a coherent,
+    context-sensitive way.
+  keywords: narrative story image picture scene visual context interpretation art mllm emotic heco
+
+- id: engagement
+  q: Can vision-language models tell if students are engaged?
+  papers: [engagement]
+  a: >-
+    Not reliably yet. In <a href="https://sentic.net/detecting-learning-engagement.pdf">our ICDM
+    Workshops 2024 paper</a> we compared two state-of-the-art VLMs on a classroom behaviour dataset
+    and an emotion recognition dataset. Models that do well on basic emotions struggled with
+    engagement, for example confusing reading with bowing the head. Classroom-specific training data
+    or commonsense reasoning could help.
+  keywords: engagement engaged students classroom learning education teacher vlm vision language distracted
+
+- id: edustory
+  q: What is EduStory?
+  papers: [edustory]
+  a: >-
+    <a href="https://arxiv.org/abs/2605.09378">EduStory</a> is a framework for generating
+    multi-shot STEM teaching videos that stay consistent from shot to shot. It tracks the knowledge
+    state across shots, follows a structured script, and is judged with learning-oriented metrics.
+    We also built EduVideoBench, a benchmark with storyboard- and shot-level annotations. It was
+    presented at the ICML 2026 workshop From Frames to Stories.
+  keywords: edustory video generation stem teaching instructional education benchmark eduvideobench icml
+
+- id: missing-modality
+  q: How do you segment images when a sensor fails?
+  papers: [ogpnet, skdnet]
+  a: >-
+    That was my focus at IISc. Robots often carry both an RGB camera and a thermal (infrared)
+    camera, but at night or in fog the RGB image is nearly useless. In
+    <a href="https://doi.org/10.1109/ICRA57147.2024.10611323">SKD-Net</a> (ICRA 2024) and
+    <a href="https://ojs.aaai.org/index.php/AAAI/article/view/32743">OGP-Net</a> (AAAI 2025) we
+    distil texture knowledge from the RGB branch into the infrared branch during training, so the
+    model still segments well when only infrared is available at test time.
+  keywords: thermal infrared ir rgb missing modality sensor segmentation night low light robot distillation ogp skd csk
+
+- id: background
+  q: What did you do before your PhD?
+  a: >-
+    I have a B.Tech in Mechanical Engineering from IIT Roorkee, where I led vehicle dynamics for the
+    Formula Student team. I then worked at ARTPARK and the Robert Bosch Centre for Cyber-Physical
+    Systems at IISc Bangalore on aerial and underwater object detection, UAV swarms and
+    RGB–infrared perception. Some of those projects are in my <a href="/sketchbook/">Sketchbook</a>.
+  keywords: before background previous experience history iisc iit roorkee mechanical robotics bosch artpark degree bachelor undergrad undergraduate studied study college btech
+
+- id: phd
+  q: Where are you doing your PhD, and who is your advisor?
+  a: >-
+    I'm a PhD student in Computer Science at Nanyang Technological University (NTU), Singapore,
+    advised by Prof. Erik Cambria. I started in August 2024.
+  keywords: where university ntu singapore advisor supervisor phd who lab
+
+- id: contact
+  q: How can I get in touch?
+  a: >-
+    Email is best: jayantteotia19 at gmail dot com. You can also find me on
+    <a href="https://scholar.google.com/citations?user=J8xcaa8AAAAJ&amp;hl=en">Google Scholar</a>,
+    <a href="https://github.com/JayantTeotia16">GitHub</a> and
+    <a href="https://www.linkedin.com/in/jayant-teotia-63a0b2127/">LinkedIn</a>, and my CV is
+    <a href="/cv/">here</a>.
+  keywords: contact email reach collaborate collaboration talk cv resume hire github linkedin

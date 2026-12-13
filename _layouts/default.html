@@ -1,43 +1,40 @@
----
-layout: compress
----
-
-{% include base_path %}
-
 <!doctype html>
-<html lang="{{ site.locale | slice: 0,2 }}" class="no-js">
-  <head>
-    {% include head.html %}
-    {% include head/custom.html %}
-  </head>
+<html lang="{{ site.lang | default: 'en' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% seo %}
+  <link rel="icon" href="{{ '/images/favicon.svg' | relative_url }}" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Shippori+Mincho:wght@500;600;700;800&display=swap">
+  <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="stripe" aria-hidden="true"><span></span><span></span><span></span></div>
 
-  <body>
+  <header class="site-header">
+    <div class="wrap site-header__inner">
+      <a class="brand" href="{{ '/' | relative_url }}">
+        <span class="seal" aria-hidden="true">JT</span>
+        <span class="brand__name">Jayant Teotia</span>
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="{{ '/publications/' | relative_url }}" {% if page.url == '/publications/' %}aria-current="page"{% endif %}>Publications</a>
+        <a href="{{ '/cv/' | relative_url }}" {% if page.url == '/cv/' %}aria-current="page"{% endif %}>CV</a>
+        <a href="{{ '/sketchbook/' | relative_url }}" {% if page.url == '/sketchbook/' or page.collection == 'sketchbook' %}aria-current="page"{% endif %}>Sketchbook</a>
+        <button type="button" class="nav__ask" data-ask="">Ask</button>
+      </nav>
+    </div>
+  </header>
 
-    {% include browser-upgrade.html %}
-    {% include masthead.html %}
-
+  <main id="main">
     {{ content }}
-    <div style="
-    width:300px;
-    height:200px;
-    margin:0 auto;
-    overflow:hidden;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-  ">
-      <script type="text/javascript" id="mapmyvisitors" src="//mapmyvisitors.com/map.js?d=gesMVX0afDpGO4nqwqjTOhpvJ0_spfHjnCtB9Q2B0ns&cl=ffffff&w=a"></script>
+  </main>
 
-    </div>
-
-    <div class="page__footer">
-      <footer>
-        {% include footer/custom.html %}
-        {% include footer.html %}
-      </footer>
-    </div>
-
-    {% include scripts.html %}
-
-  </body>
+  {% include footer.html %}
+  {% include ask.html %}
+  <script src="{{ '/assets/js/site.js' | relative_url }}" defer></script>
+</body>
 </html>

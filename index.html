@@ -1,0 +1,74 @@
+---
+layout: default
+redirect_from:
+  - /about/
+  - /about.html
+---
+{% assign a = site.author %}
+<section class="wrap hero">
+  <aside class="profile">
+    <img class="profile__photo" src="{{ a.photo | relative_url }}" alt="Jayant Teotia" width="240" height="240">
+    <div class="profile__text">
+      <h1 class="profile__name">Jayant Teotia</h1>
+      <p class="profile__role">{{ a.role }}<br>{{ a.affiliation }}</p>
+      <ul class="profile__links">
+        <li><a href="{{ a.scholar }}">Google Scholar</a></li>
+        <li><a href="{{ a.github }}">GitHub</a></li>
+        <li><a href="{{ a.linkedin }}">LinkedIn</a></li>
+        <li><a href="{{ '/cv/' | relative_url }}" data-email="{{ a.email_user }}|{{ a.email_domain }}">Email</a></li>
+        <li><a href="{{ a.cv | relative_url }}">CV (PDF)</a></li>
+      </ul>
+    </div>
+  </aside>
+
+  <div class="intro">
+    <p class="kicker">About</p>
+    <p class="lede">I study how multimodal LLMs understand emotion, grounded in cognitive appraisal theory.</p>
+    <p>I'm a PhD student in Computer Science at Nanyang Technological University, Singapore, advised by Prof. Erik Cambria. My current work studies emotion understanding in multimodal LLMs grounded in cognitive appraisal theory, from predicting future emotions in dialogue to evaluating how MLLMs interpret affective art and narratives. Before my PhD, I was a Research Assistant at the Robert Bosch Centre for Cyber-Physical Systems and ARTPARK, IISc Bangalore, working on multimodal perception, and I hold a B.Tech in Mechanical Engineering from IIT Roorkee.</p>
+    <ul class="tags" aria-label="Research interests">
+      <li>Affective computing</li>
+      <li>Multimodal LLMs</li>
+      <li>Reinforcement learning</li>
+      <li>Cognitive science for AI</li>
+    </ul>
+    <form class="ask-inline" data-ask-inline>
+      <label class="sr-only" for="ask-inline-input">Ask a question about my research</label>
+      <input id="ask-inline-input" type="text" autocomplete="off" placeholder="Ask a question about my research…">
+      <button type="submit" class="ask__send" aria-label="Ask">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </button>
+    </form>
+  </div>
+</section>
+
+<section class="wrap section" aria-labelledby="news-title">
+  <div class="section__head">
+    <h2 class="kicker" id="news-title">News</h2>
+  </div>
+  <ul class="news">
+    {% for n in site.data.news limit: 6 %}
+    <li><span class="news__date">{{ n.date }}</span><span>{{ n.text }}</span></li>
+    {% endfor %}
+  </ul>
+  {% if site.data.news.size > 6 %}
+  <details class="news-more">
+    <summary>Earlier news</summary>
+    <ul class="news">
+      {% for n in site.data.news offset: 6 %}
+      <li><span class="news__date">{{ n.date }}</span><span>{{ n.text }}</span></li>
+      {% endfor %}
+    </ul>
+  </details>
+  {% endif %}
+</section>
+
+<section class="wrap section" aria-labelledby="pubs-title">
+  <div class="section__head">
+    <h2 class="kicker" id="pubs-title">Selected publications</h2>
+    <a class="section__more" href="{{ '/publications/' | relative_url }}">All publications →</a>
+  </div>
+  <div class="pubs pubs--grid">
+    {% assign selected = site.data.publications | where: "selected", true %}
+    {% for p in selected %}{% include pub.html pub=p %}{% endfor %}
+  </div>
+</section>

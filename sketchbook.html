@@ -1,0 +1,47 @@
+---
+layout: default
+title: Sketchbook
+permalink: /sketchbook/
+description: Side projects, travel diaries and hobbies.
+redirect_from:
+  - /portfolio/
+---
+{% assign entries = site.sketchbook | sort: "date" | reverse %}
+{% assign cats = "Projects,Travel,Hobbies" | split: "," %}
+<div class="wrap page">
+  <header class="page-head">
+    <p class="kicker">Sketchbook</p>
+    <h1>Away from the papers</h1>
+    <p class="page-head__lede">Things I've built, places I've been, and what I do for fun.</p>
+  </header>
+
+  <div class="filters" role="group" aria-label="Filter entries">
+    <button type="button" class="chip" data-filter="all" aria-pressed="true">All <span class="chip__count">{{ entries.size }}</span></button>
+    {% for c in cats %}
+    {% assign n = entries | where: "category", c %}
+    <button type="button" class="chip" data-filter="{{ c }}" aria-pressed="false">{{ c }} <span class="chip__count">{{ n.size }}</span></button>
+    {% endfor %}
+  </div>
+
+  <div class="sketches">
+    {% for e in entries %}
+    <a class="sketch" href="{{ e.url | relative_url }}" data-cat="{{ e.category }}">
+      {% if e.image %}
+      <div class="sketch__img"><img src="{{ e.image | relative_url }}" alt="" loading="lazy"></div>
+      {% else %}
+      <div class="sketch__img sketch__img--waves" aria-hidden="true"></div>
+      {% endif %}
+      <div class="sketch__body">
+        <div class="sketch__meta">
+          <span class="stamp stamp--{{ e.category | slugify }}">{{ e.category }}</span>
+          <span>{{ e.when }}</span>
+        </div>
+        <h2 class="sketch__title">{{ e.title }}</h2>
+        {% if e.place %}<p class="sketch__place">{{ e.place }}</p>{% endif %}
+        <p class="sketch__summary">{{ e.summary }}</p>
+      </div>
+    </a>
+    {% endfor %}
+  </div>
+  <p class="sketches__empty" id="sketch-empty" hidden>Nothing here yet. Check back soon.</p>
+</div>

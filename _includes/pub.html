@@ -1,0 +1,18 @@
+{% assign p = include.pub %}
+{% assign asks = site.data.faq | where_exp: "f", "f.papers contains p.id" %}
+{% assign main_link = p.paper | default: p.pdf | default: p.scholar %}
+<article class="pub" id="{{ p.id }}">
+  {% if p.tag %}<p class="pub__tag">{{ p.tag }}</p>{% endif %}
+  <h3 class="pub__title"><a href="{{ main_link }}">{{ p.title }}</a></h3>
+  <p class="pub__authors">{{ p.authors | replace: 'J. Teotia', '<strong>J. Teotia</strong>' }}</p>
+  {% if p.venue %}<p class="pub__venue">{{ p.venue }}</p>{% endif %}
+  {% if p.summary and include.summary %}<p class="pub__summary">{{ p.summary }}</p>{% endif %}
+  <div class="pub__links">
+    {% if p.pdf %}<a class="btn btn--solid" href="{{ p.pdf }}">PDF</a>{% endif %}
+    {% if p.paper %}<a class="btn" href="{{ p.paper }}">{{ p.paper_label | default: 'Paper' }}</a>{% endif %}
+    {% if p.arxiv %}<a class="btn" href="{{ p.arxiv }}">{{ p.arxiv_label | default: 'arXiv' }}</a>{% endif %}
+    {% if p.code %}<a class="btn" href="{{ p.code }}">Code</a>{% endif %}
+    {% if p.scholar %}<a class="btn" href="{{ p.scholar }}">Scholar</a>{% endif %}
+    {% if asks.size > 0 %}<button type="button" class="btn btn--ask" data-ask="{{ p.id }}">Ask about this paper</button>{% endif %}
+  </div>
+</article>
